@@ -1,0 +1,262 @@
+---
+interface Props {
+  videoSrc?: string;
+  poster?: string;
+}
+
+const { videoSrc, poster } = Astro.props;
+const hasVideo = Boolean(videoSrc && poster);
+---
+
+<div class="hero-media" data-hero-media data-has-video={hasVideo}>
+  {poster ? (
+    <img class="hero-media__poster" src={poster} alt="" fetchpriority="high" />
+  ) : (
+    <div class="hero-media__placeholder" aria-hidden="true">
+      <span>Approved chapter still placeholder</span>
+    </div>
+  )}
+
+  {hasVideo && (
+    <video
+      class="hero-media__video"
+      src={videoSrc}
+      poster={poster}
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+  )}
+
+  <div class="hero-media__shade" aria-hidden="true"></div>
+  <div class="hero-media__content">
+    <p class="eyebrow">Zeta Nu Chapter · Phi Beta Sigma Fraternity, Inc.</p>
+    <h1>Built together.<br />In motion.</h1>
+    <a class="button button--light" href="#membership">Explore membership <span aria-hidden="true">→</span></a>
+  </div>
+
+  {hasVideo && (
+    <button class="hero-media__toggle" type="button" data-video-toggle hidden>
+      <span data-toggle-label>Pause montage</span>
+    </button>
+  )}
+  <p class="sr-only" aria-live="polite" data-video-status></p>
+</div>
+
+<script>
+  const media = document.querySelector<HTMLElement>("[data-hero-media]");
+  const video = media?.querySelector<HTMLVideoElement>("video");
+  const toggle = media?.querySelector<HTMLButtonElement>("[data-video-toggle]");
+  const toggleLabel = media?.querySelector<HTMLElement>("[data-toggle-label]");
+  const status = media?.querySelector<HTMLElement>("[data-video-status]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (media && video && toggle && toggleLabel && status) {
+    const usePoster = (message: string) => {
+      video.pause();
+      media.dataset.playing = "false";
+      toggle.hidden = true;
+      status.textContent = message;
+    };
+
+    const startMontage = async () => {
+      if (reducedMotion.matches) {
+        usePoster("Still image shown because reduced motion is enabled.");
+        return;
+      }
+
+      try {
+        await video.play();
+        media.dataset.playing = "true";
+        toggle.hidden = false;
+        toggleLabel.textContent = "Pause montage";
+        status.textContent = "Muted chapter montage playing.";
+      } catch {
+        media.dataset.playing = "false";
+        toggle.hidden = false;
+        toggleLabel.textContent = "Play montage";
+        status.textContent = "Montage did not start. The still image is shown.";
+      }
+    };
+
+    video.addEventListener("error", () => usePoster("Montage unavailable. The still image is shown."));
+    video.addEventListener("ended", () => {
+      media.dataset.playing = "false";
+      toggleLabel.textContent = "Play montage";
+    });
+    toggle.addEventListener("click", () => {
+      if (video.paused) {
+        void startMontage();
+      } else {
+        video.pause();
+        media.dataset.playing = "false";
+        toggleLabel.textContent = "Play montage";
+        status.textContent = "Montage paused.";
+      }
+    });
+    reducedMotion.addEventListener("change", (event) => {
+      if (event.matches) usePoster("Still image shown because reduced motion is enabled.");
+      else void startMontage();
+    });
+
+    void startMontage();
+  }
+</script>
+
+<style>
+  .hero-media {
+    position: relative;
+    display: grid;
+    min-height: min(720px, calc(100svh - 76px));
+    overflow: hidden;
+    color: var(--white);
+    background: var(--blue);
+    isolation: isolate;
+  }
+
+  .hero-media__poster,
+  .hero-media__video,
+  .hero-media__placeholder,
+  .hero-media__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-media__poster,
+  .hero-media__video {
+    object-fit: cover;
+  }
+
+  .hero-media__video {
+    opacity: 0;
+  }
+
+  .hero-media[data-playing="true"] .hero-media__video {
+    opacity: 1;
+  }
+
+  .hero-media__placeholder {
+    display: grid;
+    place-items: center;
+    color: rgb(255 255 255 / 72%);
+    background: linear-gradient(112deg, var(--blue) 0 52%, var(--sigma-gray) 52% 100%);
+  }
+
+  .hero-media__placeholder span {
+    position: absolute;
+    right: 4%;
+    bottom: 2rem;
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-media__shade {
+    background: linear-gradient(90deg, rgb(31 30 30 / 76%) 0%, rgb(31 30 30 / 28%) 58%, rgb(31 30 30 / 10%) 100%);
+  }
+
+  .hero-media__content {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    width: min(100% - 3rem, 78rem);
+    margin-inline: auto;
+    padding-block: 8rem 7rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 11ch;
+    margin: 0 0 2.5rem;
+    font-family: "Unbounded", Arial, sans-serif;
+    font-size: clamp(2.75rem, 6.2vw, 6.4rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button--light {
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .hero-media__toggle {
+    position: absolute;
+    z-index: 2;
+    right: max(1.5rem, calc((100vw - 78rem) / 2));
+    bottom: 1.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgb(255 255 255 / 75%);
+    color: var(--white);
+    background: var(--black);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 700px) {
+    .hero-media {
+      min-height: min(680px, calc(100svh - 64px));
+    }
+
+    .hero-media__placeholder {
+      background: linear-gradient(145deg, var(--blue) 0 55%, var(--sigma-gray) 55% 100%);
+    }
+
+    .hero-media__placeholder span {
+      right: 1rem;
+      bottom: 5rem;
+      max-width: 42%;
+      font-size: 0.625rem;
+    }
+
+    .hero-media__content {
+      width: min(100% - 3rem, 38rem);
+      padding-block: 6rem 7rem;
+    }
+
+    h1 {
+      max-width: 10ch;
+      font-size: clamp(2.5rem, 11vw, 4.1rem);
+    }
+
+    .hero-media__toggle {
+      right: 1.5rem;
+      bottom: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media__video {
+      transition: none;
+    }
+  }
+</style>

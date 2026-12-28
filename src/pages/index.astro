@@ -1,0 +1,311 @@
+---
+import HeroMedia from "../components/HeroMedia.astro";
+
+// Add verified chapter media only after the chapter approves the footage and poster.
+const heroVideo: string | undefined = undefined;
+const heroPoster: string | undefined = undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#19468D" />
+    <meta name="description" content="The Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc. at the University of Georgia." />
+    <title>Zeta Nu Chapter | Phi Beta Sigma Fraternity, Inc.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Zeta Nu home">ZETA NU</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Our work</a>
+        <a href="#stories">Stories</a>
+        <a href="#membership">Membership</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div id="top">
+        <HeroMedia videoSrc={heroVideo} poster={heroPoster} />
+      </div>
+
+      <section class="intro section-wrap" id="about" aria-labelledby="intro-title">
+        <p class="eyebrow eyebrow--blue">Brotherhood · Scholarship · Service</p>
+        <h2 id="intro-title">A chapter introduction belongs here.</h2>
+        <p class="intro__copy">Replace this placeholder with chapter-approved public copy about Zeta Nu and its work at the University of Georgia.</p>
+      </section>
+
+      <section class="stories section-wrap" id="work" aria-label="Chapter stories">
+        <article class="story-card" id="stories">
+          <div class="story-card__media"><span>Approved chapter photo placeholder</span></div>
+          <p class="eyebrow eyebrow--blue">Chapter history</p>
+          <h2>Verified history and storytelling</h2>
+          <p>Approved history and photography are needed before this story is published.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-card__media"><span>Approved chapter photo placeholder</span></div>
+          <p class="eyebrow eyebrow--blue">Community</p>
+          <h2>Verified chapter activity</h2>
+          <p>Add a chapter-approved program or service story and its supporting media.</p>
+        </article>
+      </section>
+
+      <section class="membership" id="membership" aria-labelledby="membership-title">
+        <div class="section-wrap membership__inner">
+          <p class="eyebrow">Zeta Nu Chapter</p>
+          <h2 id="membership-title">Interested in learning more?</h2>
+          <p>Membership information and approved contact details will be added after chapter review.</p>
+          <a class="button button--light" href="mailto:theugasigmas@uga.edu">Contact the chapter <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-wrap">
+      <a class="wordmark" href="#top">ZETA NU</a>
+      <p>Phi Beta Sigma Fraternity, Inc. · University of Georgia</p>
+      <a href="https://www.instagram.com/theugasigmas/">Instagram <span aria-hidden="true">↗</span></a>
+      <a href="mailto:theugasigmas@uga.edu">Contact <span aria-hidden="true">↗</span></a>
+      <span>Lineage archive · protected route pending</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(:root) {
+    --blue: #19468d;
+    --white: #fff;
+    --sigma-gray: #bcbebe;
+    --black: #1f1e1e;
+    --paper: #f8f7f3;
+    color: var(--black);
+    background: var(--paper);
+    font-family: "Montserrat", Arial, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+  }
+
+  :global(a) {
+    color: inherit;
+  }
+
+  :global(a:focus-visible),
+  :global(button:focus-visible) {
+    outline: 3px solid #f3c969;
+    outline-offset: 4px;
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    transform: translateY(-160%);
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    min-height: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-inline: max(1.5rem, calc((100vw - 78rem) / 2));
+    background: var(--white);
+  }
+
+  .wordmark {
+    color: var(--blue);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  nav a,
+  .site-footer a {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  nav a:hover,
+  .site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .section-wrap {
+    width: min(100% - 3rem, 78rem);
+    margin-inline: auto;
+  }
+
+  .intro {
+    padding-block: clamp(4.5rem, 10vw, 9rem) 3rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow--blue {
+    color: var(--blue);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.12;
+  }
+
+  .intro h2 {
+    max-width: 20ch;
+  }
+
+  .intro__copy {
+    max-width: 65ch;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .stories {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: start;
+    gap: 2rem;
+    padding-block: 2rem 7rem;
+  }
+
+  .story-card:nth-child(2) {
+    margin-top: 4rem;
+  }
+
+  .story-card__media {
+    display: flex;
+    min-height: 18rem;
+    align-items: flex-end;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+    background: var(--sigma-gray);
+  }
+
+  .story-card__media span {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .story-card:nth-child(2) .story-card__media {
+    min-height: 23rem;
+  }
+
+  .story-card h2 {
+    max-width: 18ch;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+  }
+
+  .story-card > p:last-child {
+    max-width: 50ch;
+    line-height: 1.65;
+  }
+
+  .membership {
+    color: var(--white);
+    background: var(--blue);
+  }
+
+  .membership__inner {
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .membership h2 {
+    max-width: 18ch;
+  }
+
+  .membership__inner > p:not(.eyebrow) {
+    max-width: 55ch;
+    margin-block: 1.25rem 2rem;
+    line-height: 1.7;
+  }
+
+  .site-footer {
+    display: flex;
+    min-height: 8rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .site-footer p {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 760px) {
+    .site-header {
+      min-height: 4rem;
+      padding-inline: 1.5rem;
+    }
+
+    nav {
+      gap: 0.55rem;
+    }
+
+    nav a {
+      font-size: 0.55rem;
+    }
+
+    .stories {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+    }
+
+    .story-card:nth-child(2) {
+      margin-top: 0;
+    }
+
+    .story-card__media,
+    .story-card:nth-child(2) .story-card__media {
+      min-height: 15rem;
+    }
+
+    .site-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-block: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,362 @@
+<a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Zeta Nu home">ZETA NU</a>
+      <details class="site-navigation">
+        <summary class="menu-toggle" aria-label="Toggle site navigation">
+          <span class="menu-toggle__mark" aria-hidden="true">
+            <svg class="menu-toggle__icon" viewBox="0 0 144 112" focusable="false">
+              <g class="menu-toggle__lines" fill="currentColor">
+                <rect x="5" y="30" width="134" height="7" rx="3.5" />
+                <rect x="5" y="52.5" width="134" height="7" rx="3.5" />
+                <rect x="5" y="75" width="134" height="7" rx="3.5" />
+              </g>
+              <path class="menu-toggle__sigma" d="M35 4h76v14H55l35 36-35 36h56v14H35V88l35-34L35 20z" />
+              <path class="menu-toggle__close" d="m54 38 36 36m0-36L54 74" />
+            </svg>
+          </span>
+        </summary>
+        <nav class="site-menu" aria-label="Main navigation">
+          <div class="site-menu__tiles">
+            <a class="site-menu__tile site-menu__brand" href="/" aria-label="Zeta Nu home">
+              <span class="site-menu__brand-name">ZETA NU</span>
+              <span class="site-menu__brand-note">Zeta Nu Chapter<br />University of Georgia</span>
+            </a>
+            <div class="site-menu__tile site-menu__image" role="img" aria-label="Placeholder for an approved Zeta Nu chapter photograph">
+              <span>Approved chapter photograph<br />will appear here</span>
+            </div>
+            <blockquote class="site-menu__tile site-menu__quote">
+              <p>“Culture for Service and Service for Humanity.”</p>
+              <cite>Phi Beta Sigma Fraternity, Inc.</cite>
+            </blockquote>
+            <address class="site-menu__tile site-menu__contact">
+              <a href="mailto:theugasigmas@gmail.com">theugasigmas@gmail.com</a>
+              <span>Tate Student Center</span>
+              <span>153 Tate Student Center<br />Athens, GA 30602</span>
+            </address>
+          </div>
+          <div class="site-menu__nav">
+            <div class="site-menu__inner">
+              <a class="site-menu__link" href="/">Home</a>
+              <details class="site-menu__group">
+                <summary class="site-menu__link"><a href="/sigma">Sigma</a><span class="site-menu__chevron" aria-hidden="true">⌄</span></summary>
+                <div class="site-menu__children">
+                  <a href="/national-history">National History</a>
+                  <a href="/copy-of-national-history">The Founders</a>
+                </div>
+              </details>
+              <a class="site-menu__link" href="/about">Zeta Nu</a>
+              <a class="site-menu__link" href="/upcoming-events">Programming</a>
+              <a class="site-menu__link" href="/national-initiatives">Service</a>
+              <a class="site-menu__link" href="/gallery">Gallery</a>
+            </div>
+          </div>
+        </nav>
+      </details>
+    </header>
+<script>
+  const navigation = document.querySelector<HTMLDetailsElement>(".site-navigation");
+  const navigationToggle = navigation?.querySelector<HTMLElement>(".menu-toggle");
+
+  if (navigation && navigationToggle) {
+    let openingTimer: ReturnType<typeof window.setTimeout> | undefined;
+    let closingTimer: ReturnType<typeof window.setTimeout> | undefined;
+
+    navigationToggle.addEventListener("click", (event) => {
+      if (!navigation.open) {
+        window.clearTimeout(closingTimer);
+        navigation.dataset.motion = "opening";
+        navigationToggle.setAttribute("aria-label", "Close site navigation");
+        window.clearTimeout(openingTimer);
+        openingTimer = window.setTimeout(() => {
+          if (navigation.open && navigation.dataset.motion === "opening") navigation.dataset.motion = "open";
+        }, 800);
+        return;
+      }
+
+      event.preventDefault();
+      if (navigation.dataset.motion === "closing") {
+        window.clearTimeout(closingTimer);
+        navigation.dataset.motion = "opening";
+        navigationToggle.setAttribute("aria-label", "Close site navigation");
+        openingTimer = window.setTimeout(() => {
+          if (navigation.open && navigation.dataset.motion === "opening") navigation.dataset.motion = "open";
+        }, 800);
+        return;
+      }
+
+      window.clearTimeout(openingTimer);
+      navigation.dataset.motion = "closing";
+      navigationToggle.setAttribute("aria-label", "Open site navigation");
+      const closeDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+      window.clearTimeout(closingTimer);
+      closingTimer = window.setTimeout(() => {
+        navigation.open = false;
+        delete navigation.dataset.motion;
+      }, closeDelay);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navigation.open && navigation.dataset.motion !== "closing") navigationToggle.click();
+    });
+  }
+</script>
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    transform: translateY(-160%);
+    color: var(--black);
+    background: var(--white);
+  }
+
+  .skip-link:focus { transform: translateY(0); }
+
+  .site-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    min-height: 4.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-inline: max(1.5rem, calc((100vw - 78rem) / 2));
+    background: var(--white);
+  }
+
+  .wordmark {
+    color: var(--blue);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-decoration: none;
+  }
+
+  .site-navigation { position: relative; z-index: 30; margin-left: auto; }
+
+  .menu-toggle {
+    position: relative;
+    z-index: 32;
+    display: grid;
+    min-width: 3rem;
+    min-height: 3rem;
+    place-items: center;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .menu-toggle::-webkit-details-marker,
+  .site-menu__group > summary::-webkit-details-marker { display: none; }
+
+  .menu-toggle::marker,
+  .site-menu__group > summary::marker { content: ""; }
+
+  .menu-toggle__mark { display: block; width: 3.25rem; height: 2.55rem; }
+  .menu-toggle__icon { display: block; width: 100%; height: 100%; overflow: visible; }
+  .menu-toggle__lines { color: var(--black); transition: opacity 220ms ease, transform 360ms cubic-bezier(.2,.75,.25,1); transform-origin: center; }
+  .menu-toggle__sigma { fill: var(--blue); transition: transform 420ms cubic-bezier(.2,.75,.25,1), opacity 180ms ease; transform-origin: 73px 54px; }
+  .menu-toggle__close { fill: none; stroke: var(--black); stroke-linecap: round; stroke-width: 5; opacity: 0; transform: rotate(-45deg) scale(.55); transform-origin: 72px 56px; transition: opacity 180ms ease, transform 300ms cubic-bezier(.2,.75,.25,1); }
+
+  .site-navigation[open]:not([data-motion="closing"]) .menu-toggle__lines { opacity: 0; transform: scaleX(.72); }
+  .site-navigation[open]:not([data-motion="closing"]) .menu-toggle__sigma { opacity: 0; transform: rotate(18deg) scale(.76); }
+  .site-navigation[open]:not([data-motion="closing"]) .menu-toggle__close { opacity: 1; transform: rotate(0) scale(1); }
+  .site-navigation[data-motion="closing"] .menu-toggle__lines { opacity: 1; transform: scaleX(1); }
+  .site-navigation[data-motion="closing"] .menu-toggle__sigma { opacity: 1; transform: rotate(0) scale(1); }
+  .site-navigation[data-motion="closing"] .menu-toggle__close { opacity: 0; transform: rotate(-45deg) scale(.55); }
+  .site-navigation[data-motion="closing"] .menu-toggle__lines,
+  .site-navigation[data-motion="closing"] .menu-toggle__sigma,
+  .site-navigation[data-motion="closing"] .menu-toggle__close {
+    transition-duration: 650ms;
+    transition-timing-function: cubic-bezier(.2,.75,.25,1);
+  }
+
+  .site-menu {
+    position: fixed;
+    z-index: 31;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    color: var(--black);
+    background: var(--white);
+  }
+
+  :global(body:has(.site-navigation[open])) { overflow: hidden; }
+
+  .site-navigation[data-motion="closing"] .site-menu__nav { animation: menu-panel-in 650ms cubic-bezier(.65,0,.8,.25) reverse both; }
+  .site-navigation[data-motion="closing"] .site-menu__image { animation: menu-photo-in 650ms cubic-bezier(.65,0,.8,.25) reverse both; }
+  .site-navigation[data-motion="closing"] .site-menu__brand,
+  .site-navigation[data-motion="closing"] .site-menu__quote,
+  .site-navigation[data-motion="closing"] .site-menu__contact { animation: menu-tile-in 650ms cubic-bezier(.65,0,.8,.25) reverse both; }
+
+  .site-menu__tiles {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr);
+    background: var(--white);
+  }
+
+  .site-menu__tile { min-width: 0; min-height: 0; }
+  .site-menu__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 4.5rem);
+    color: var(--blue);
+    text-decoration: none;
+    animation: menu-tile-in 650ms 100ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .site-menu__brand-name { white-space: nowrap; font-family: "Unbounded", Arial, sans-serif; font-size: clamp(1.7rem, 2.4vw, 3.3rem); font-weight: 700; letter-spacing: -.065em; }
+  .site-menu__brand-note { font-size: clamp(.72rem, .9vw, .9rem); font-weight: 600; line-height: 1.5; text-transform: uppercase; letter-spacing: .08em; }
+
+  .site-menu__image {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: clamp(1rem, 2vw, 2rem);
+    color: var(--black);
+    background: var(--sigma-gray);
+    animation: menu-photo-in 760ms 60ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .site-menu__image span { font-size: .7rem; font-weight: 600; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; }
+
+  .site-menu__quote {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0;
+    padding: clamp(1.5rem, 3.5vw, 3.5rem);
+    color: var(--white);
+    background: var(--blue);
+    animation: menu-tile-in 650ms 180ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .site-menu__quote p { max-width: 20ch; margin: 0; font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(1.3rem, 2.5vw, 2.6rem); font-style: italic; font-weight: 600; line-height: 1.2; }
+  .site-menu__quote cite { font-size: clamp(.6rem, .75vw, .75rem); font-style: normal; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  .site-menu__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: .65rem;
+    padding: clamp(1.5rem, 3.5vw, 3.5rem);
+    background: var(--sigma-gray);
+    font-size: clamp(.72rem, .9vw, .9rem);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    animation: menu-tile-in 650ms 240ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .site-menu__contact a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .site-menu__contact a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+  .site-menu__nav {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(5rem, 10vh, 8rem) clamp(2rem, 5vw, 6rem) clamp(2rem, 6vh, 5rem);
+    background: var(--white);
+    border-left: 1px solid var(--sigma-gray);
+    animation: menu-panel-in 760ms cubic-bezier(.2,.75,.25,1) both;
+  }
+  .site-menu__inner { display: grid; width: 100%; max-height: 100%; gap: clamp(.7rem, 2.2vh, 1.4rem); overflow-y: auto; padding-right: .5rem; }
+
+  @keyframes menu-panel-in { from { opacity: .72; transform: translate3d(5%, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  @keyframes menu-photo-in { from { opacity: .7; transform: translate3d(7%, 0, 0) scale(1.06); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+  @keyframes menu-tile-in { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: translateY(0); } }
+
+  .site-menu__link,
+  .site-menu__group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    color: var(--black);
+    font-family: "Unbounded", Arial, sans-serif;
+    font-size: clamp(1.25rem, 1.7vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site-menu__group > summary > a { color: inherit; text-decoration: none; }
+
+  .site-menu__link:hover,
+  .site-menu__group > summary:hover,
+  .site-menu__children a:hover { color: var(--blue); }
+
+  .site-menu__chevron {
+    padding-right: 0.5rem;
+    color: var(--blue);
+    font-family: Arial, sans-serif;
+    font-size: 2rem;
+    transition: transform 160ms ease;
+  }
+
+  .site-menu__group[open] .site-menu__chevron { transform: rotate(180deg); }
+
+  .site-menu__children {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.15rem 0 0.7rem clamp(.75rem, 2vw, 2rem);
+  }
+
+  .site-menu__children a {
+    color: #4f4f4f;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: clamp(.85rem, 1.05vw, 1rem);
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .site-header { min-height: 4rem; padding-inline: 1.5rem; }
+    .site-menu { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; overflow-y: auto; }
+    .site-menu__nav { grid-row: 1; align-items: flex-start; padding: 5rem 1.5rem 1.5rem; }
+    .site-menu__inner { gap: .55rem; }
+    .site-menu__link,
+    .site-menu__group > summary { font-size: clamp(1.65rem, 8vw, 2.45rem); }
+    .site-menu__children a { font-size: .9rem; }
+    .site-menu__tiles { grid-row: 2; grid-template-rows: 10rem auto; }
+    .site-menu__brand { display: none; }
+    .site-menu__image { grid-column: 1 / -1; padding: 1rem; }
+    .site-menu__quote,
+    .site-menu__contact { padding: 1rem; }
+    .site-menu__quote p { font-size: clamp(1.05rem, 5vw, 1.35rem); }
+    .site-menu__contact { font-size: .68rem; }
+
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu__chevron,
+    .menu-toggle__lines,
+    .menu-toggle__sigma,
+    .menu-toggle__close { transition: none; }
+    .site-navigation[open] > .site-menu,
+    .site-navigation[open] .site-menu__brand,
+    .site-navigation[open] .site-menu__image,
+    .site-navigation[open] .site-menu__quote,
+    .site-navigation[open] .site-menu__contact,
+    .site-navigation[open] .site-menu__nav,
+    .site-navigation[data-motion="closing"] .site-menu__brand,
+    .site-navigation[data-motion="closing"] .site-menu__image,
+    .site-navigation[data-motion="closing"] .site-menu__quote,
+    .site-navigation[data-motion="closing"] .site-menu__contact { animation: none; }
+  }
+
+</style>

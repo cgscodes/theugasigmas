@@ -1,8 +1,9 @@
 ---
 import HeroMedia from "../components/HeroMedia.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 
 // Add verified chapter media only after the chapter approves the footage and poster.
-const heroVideo: string | undefined = undefined;
+const heroVideo = "/media/hero-montage.mp4";
 const heroPoster: string | undefined = undefined;
 ---
 
@@ -13,63 +14,79 @@ const heroPoster: string | undefined = undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <meta name="description" content="The Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc. at the University of Georgia." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,600&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
     <title>Zeta Nu Chapter | Phi Beta Sigma Fraternity, Inc.</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Zeta Nu home">ZETA NU</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#work">Our work</a>
-        <a href="#stories">Stories</a>
-        <a href="#membership">Membership</a>
-      </nav>
-    </header>
+    <SiteHeader />
 
     <main id="main">
-      <div id="top">
-        <HeroMedia videoSrc={heroVideo} poster={heroPoster} />
-      </div>
+      <HeroMedia videoSrc={heroVideo} poster={heroPoster} />
+
+      <section class="president-welcome" aria-labelledby="president-title">
+        <div class="president-welcome__inner section-wrap">
+          <div class="president-welcome__copy">
+            <h2 id="president-title">A Word From Our President</h2>
+            <p class="president-welcome__greeting">Greetings!</p>
+            <p>Welcome to the official website of the Zeta Nu Chapter of Phi Beta Sigma Fraternity, Incorporated! My name is Chigekwu Chukwuezi, and I have the privilege of serving as Chapter President.</p>
+            <p>As brothers of Zeta Nu, we take pride in our commitment to the University of Georgia and the greater Athens community. Through our principles of Brotherhood, Scholarship, and Service, we aim to create meaningful experiences, give back to our community, and leave our chapter better than we found it. Our fraternity's motto, “Culture For Service and Service For Humanity,” continues to guide our efforts both on and off campus.</p>
+            <p>On behalf of the brothers of Zeta Nu, I invite you to explore our history, learn more about our initiatives, and discover what it means to be a Sigma at the University of Georgia.</p>
+            <p>For any questions or inquiries, please feel free to connect with us through email or Instagram.</p>
+            <p class="president-welcome__signoff">Sincerely,<br /><strong>Chigekwu Chukwuezi</strong><br />Chapter President</p>
+          </div>
+          <div class="president-welcome__portrait">
+            <img src="/media/PresHC.jpeg" alt="Zeta Nu Chapter President Chigekwu Chukwuezi" />
+            <span>Chigekwu Chukwuezi · Chapter President</span>
+          </div>
+        </div>
+      </section>
 
       <section class="intro section-wrap" id="about" aria-labelledby="intro-title">
-        <p class="eyebrow eyebrow--blue">Brotherhood · Scholarship · Service</p>
-        <h2 id="intro-title">A chapter introduction belongs here.</h2>
-        <p class="intro__copy">Replace this placeholder with chapter-approved public copy about Zeta Nu and its work at the University of Georgia.</p>
+        <p class="eyebrow eyebrow--blue">Brotherhood, scholarship, and service</p>
+        <h2 id="intro-title">Zeta Nu has called Georgia home since 1974.</h2>
+        <p class="intro__copy">Chartered at the University of Georgia on November 9, 1974, Zeta Nu brings brotherhood, scholarship, and service to campus and the Athens community.</p>
       </section>
 
       <section class="stories section-wrap" id="work" aria-label="Chapter stories">
         <article class="story-card" id="stories">
-          <div class="story-card__media"><span>Approved chapter photo placeholder</span></div>
+          <a class="story-card__media story-card__media--history" href="/about" aria-label="Learn about the Zeta Nu chapter">
+            <img src="/media/HistoryPic.JPEG" alt="Members of the Zeta Nu chapter in a historical group photograph" />
+            <span>Zeta Nu chapter history</span>
+          </a>
           <p class="eyebrow eyebrow--blue">Chapter history</p>
-          <h2>Verified history and storytelling</h2>
-          <p>Approved history and photography are needed before this story is published.</p>
+          <h2>Chartered at Georgia in 1974.</h2>
+          <p>Zeta Nu was chartered at the University of Georgia on November 9, 1974. Explore the chapter’s story and the work it continues to carry forward.</p>
         </article>
         <article class="story-card">
-          <div class="story-card__media"><span>Approved chapter photo placeholder</span></div>
+          <a class="story-card__media story-card__media--service" href="/national-initiatives" aria-label="Explore Zeta Nu community service">
+            <img src="/media/ServicePic.jpg" alt="Zeta Nu members participating in a community cleanup in Athens" />
+            <span>Service in the Athens community</span>
+          </a>
           <p class="eyebrow eyebrow--blue">Community</p>
-          <h2>Verified chapter activity</h2>
-          <p>Add a chapter-approved program or service story and its supporting media.</p>
+          <h2>Keeping Athens clean, together.</h2>
+          <p>Zeta Nu’s service area includes the University of Georgia campus and Athens-Clarke County. This cleanup shows that commitment in action.</p>
         </article>
       </section>
 
       <section class="membership" id="membership" aria-labelledby="membership-title">
         <div class="section-wrap membership__inner">
-          <p class="eyebrow">Zeta Nu Chapter</p>
           <h2 id="membership-title">Interested in learning more?</h2>
           <p>Membership information and approved contact details will be added after chapter review.</p>
-          <a class="button button--light" href="mailto:theugasigmas@uga.edu">Contact the chapter <span aria-hidden="true">→</span></a>
+          <a class="button button--light" href="mailto:theugasigmas@gmail.com">Contact the chapter <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer section-wrap">
-      <a class="wordmark" href="#top">ZETA NU</a>
+      <a class="wordmark" href="/">ZETA NU</a>
       <p>Phi Beta Sigma Fraternity, Inc. · University of Georgia</p>
       <a href="https://www.instagram.com/theugasigmas/">Instagram <span aria-hidden="true">↗</span></a>
-      <a href="mailto:theugasigmas@uga.edu">Contact <span aria-hidden="true">↗</span></a>
-      <span>Lineage archive · protected route pending</span>
+      <a href="mailto:theugasigmas@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+      <a href="/lineage">Lineage archive</a>
     </footer>
+
   </body>
 </html>
 
@@ -87,86 +104,96 @@ const heroPoster: string | undefined = undefined;
     text-rendering: optimizeLegibility;
   }
 
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  :global(body) {
-    margin: 0;
-  }
-
-  :global(a) {
-    color: inherit;
-  }
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; }
+  :global(a) { color: inherit; }
 
   :global(a:focus-visible),
-  :global(button:focus-visible) {
+  :global(summary:focus-visible) {
     outline: 3px solid #f3c969;
     outline-offset: 4px;
   }
 
-  .skip-link {
-    position: absolute;
-    z-index: 10;
-    top: 0.5rem;
-    left: 0.5rem;
-    padding: 0.75rem 1rem;
-    transform: translateY(-160%);
-    color: var(--black);
-    background: var(--white);
+  .president-welcome {
+    padding-block: clamp(4rem, 8vw, 8rem) 1rem;
+    background: var(--paper);
   }
 
-  .skip-link:focus {
-    transform: translateY(0);
-  }
-
-  .site-header {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    min-height: 4.75rem;
+  .president-welcome__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding-inline: max(1.5rem, calc((100vw - 78rem) / 2));
-    background: var(--white);
+    gap: clamp(2.5rem, 7vw, 7rem);
   }
 
-  .wordmark {
+  .president-welcome__copy { max-width: 48rem; }
+
+  .president-welcome h2 {
+    max-width: 14ch;
+    margin: 0 0 1.5rem;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .president-welcome__greeting {
     color: var(--blue);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .president-welcome__copy > p:not(.eyebrow):not(.president-welcome__signoff) {
+    max-width: 64ch;
     font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: 0.045em;
-    text-decoration: none;
+    line-height: 1.75;
   }
 
-  nav {
+  .president-welcome__signoff { margin-top: 1.5rem; line-height: 1.65; }
+
+  .president-welcome__portrait {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2.2vw, 2rem);
+    min-height: 32rem;
+    align-items: flex-end;
+    padding: 1.25rem;
+    overflow: hidden;
+    color: var(--white);
+    background: var(--sigma-gray);
   }
 
-  nav a,
-  .site-footer a {
+  .president-welcome__portrait::after,
+  .story-card__media::after {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(180deg, transparent, rgb(0 0 0 / 64%));
+    content: "";
+    pointer-events: none;
+  }
+
+  .president-welcome__portrait img,
+  .story-card__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-card__media--history img { object-position: center top; }
+
+  .president-welcome__portrait span {
+    position: relative;
+    z-index: 1;
     font-size: 0.75rem;
     font-weight: 700;
-    text-decoration: none;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
-
-  nav a:hover,
-  .site-footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
   }
 
   .section-wrap {
     width: min(100% - 3rem, 78rem);
     margin-inline: auto;
-  }
-
-  .intro {
-    padding-block: clamp(4.5rem, 10vw, 9rem) 3rem;
   }
 
   .eyebrow {
@@ -177,9 +204,7 @@ const heroPoster: string | undefined = undefined;
     text-transform: uppercase;
   }
 
-  .eyebrow--blue {
-    color: var(--blue);
-  }
+  .eyebrow--blue { color: var(--blue); }
 
   h2 {
     margin: 0;
@@ -189,9 +214,8 @@ const heroPoster: string | undefined = undefined;
     line-height: 1.12;
   }
 
-  .intro h2 {
-    max-width: 20ch;
-  }
+  .intro { padding-block: 2rem 3rem; }
+  .intro h2 { max-width: 20ch; }
 
   .intro__copy {
     max-width: 65ch;
@@ -207,59 +231,68 @@ const heroPoster: string | undefined = undefined;
     padding-block: 2rem 7rem;
   }
 
-  .story-card:nth-child(2) {
-    margin-top: 4rem;
-  }
+  .story-card:nth-child(2) { margin-top: 4rem; }
 
   .story-card__media {
+    position: relative;
     display: flex;
     min-height: 18rem;
     align-items: flex-end;
     padding: 1rem;
     margin-bottom: 1.5rem;
-    color: var(--black);
+    overflow: hidden;
+    color: var(--white);
     background: var(--sigma-gray);
+    text-decoration: none;
+  }
+
+  .story-card__media:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
   }
 
   .story-card__media span {
+    position: relative;
+    z-index: 1;
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  .story-card:nth-child(2) .story-card__media {
-    min-height: 23rem;
-  }
+  .story-card:nth-child(2) .story-card__media { min-height: 23rem; }
 
   .story-card h2 {
     max-width: 18ch;
     font-size: clamp(1.7rem, 3vw, 2.5rem);
   }
 
-  .story-card > p:last-child {
-    max-width: 50ch;
-    line-height: 1.65;
-  }
+  .story-card > p:last-child { max-width: 50ch; line-height: 1.65; }
 
-  .membership {
-    color: var(--white);
-    background: var(--blue);
-  }
+  .membership { color: var(--white); background: var(--blue); }
 
-  .membership__inner {
-    padding-block: clamp(3.5rem, 8vw, 7rem);
-  }
-
-  .membership h2 {
-    max-width: 18ch;
-  }
+  .membership__inner { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .membership h2 { max-width: 18ch; }
 
   .membership__inner > p:not(.eyebrow) {
     max-width: 55ch;
     margin-block: 1.25rem 2rem;
     line-height: 1.7;
   }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.2rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button--light { color: var(--black); background: var(--white); }
 
   .site-footer {
     display: flex;
@@ -269,43 +302,26 @@ const heroPoster: string | undefined = undefined;
     gap: 1.5rem;
   }
 
-  .site-footer p {
+  .site-footer p { font-size: 0.75rem; }
+  .site-footer .wordmark { color: var(--blue); font-size: 1rem; font-weight: 800; letter-spacing: 0.045em; text-decoration: none; }
+
+  .site-footer a {
     font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
   }
 
-  @media (max-width: 760px) {
-    .site-header {
-      min-height: 4rem;
-      padding-inline: 1.5rem;
-    }
+  .site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
-    nav {
-      gap: 0.55rem;
-    }
-
-    nav a {
-      font-size: 0.55rem;
-    }
-
-    .stories {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      padding-bottom: 4rem;
-    }
-
-    .story-card:nth-child(2) {
-      margin-top: 0;
-    }
-
+  @media (max-width: 700px) {
+    .president-welcome__inner { grid-template-columns: 1fr; gap: 2rem; }
+    .president-welcome__portrait { min-height: 22rem; order: 2; }
+    .stories { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 4rem; }
+    .story-card:nth-child(2) { margin-top: 0; }
     .story-card__media,
-    .story-card:nth-child(2) .story-card__media {
-      min-height: 15rem;
-    }
-
-    .site-footer {
-      align-items: flex-start;
-      flex-direction: column;
-      padding-block: 2.5rem;
-    }
+    .story-card:nth-child(2) .story-card__media { min-height: 15rem; }
+    .site-footer { align-items: flex-start; flex-direction: column; padding-block: 2.5rem; }
   }
+
 </style>

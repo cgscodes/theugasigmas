@@ -71,4 +71,4 @@ At initial discovery, no brand guides or local media were available. The user la
 
 | D-36 | Add a restrained shared motion system: page titles enter with a small fade/lift, main sections and images reveal as they enter the viewport, and visitors who request reduced motion receive the static presentation. Add “Become a Sigma” beneath The Founders in the Sigma menu group, linking to the national membership page. | Implemented | Review scroll reveals on long sections and mobile devices; confirm the external membership destination remains current. |
 
-| D-37 | Use the user-supplied 80×80 chapter logo as the temporary site favicon across the homepage, content pages, and lineage archive. | Implemented | Replace when an approved higher-resolution icon or vector file is available. |
+| D-37 | Use the user-supplied 80×80 chapter logo as the temporary site favicon across the homepage, content pages, and lineage archive, with a circular SVG mask and PNG fallback. | Implemented | Replace when an approved higher-resolution icon or vector file is available. |

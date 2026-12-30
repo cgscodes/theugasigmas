@@ -43,14 +43,18 @@ import ArrowIcon from "./ArrowIcon.astro";
               <details class="site-menu__group">
                 <summary class="site-menu__link"><a href="/sigma">Sigma</a><span class="site-menu__chevron"><ArrowIcon direction="chevron-down" /></span></summary>
                 <div class="site-menu__children">
-                  <a href="/national-history">National History</a>
-                  <a href="/copy-of-national-history">The Founders</a>
+                  <div class="site-menu__children-inner">
+                    <a href="/national-history">National History</a>
+                    <a href="/copy-of-national-history">The Founders</a>
+                  </div>
                 </div>
               </details>
               <details class="site-menu__group">
                 <summary class="site-menu__link"><a href="/about">Zeta Nu</a><span class="site-menu__chevron"><ArrowIcon direction="chevron-down" /></span></summary>
                 <div class="site-menu__children">
-                  <a href="/lineage">Lineage</a>
+                  <div class="site-menu__children-inner">
+                    <a href="/lineage">Lineage</a>
+                  </div>
                 </div>
               </details>
               <a class="site-menu__link" href="/upcoming-events">Programming</a>
@@ -336,8 +340,33 @@ import ArrowIcon from "./ArrowIcon.astro";
 
   .site-menu__children {
     display: grid;
-    gap: 0.5rem;
-    padding: 0.15rem 0 0.7rem clamp(.75rem, 2vw, 2rem);
+    grid-template-rows: 0fr;
+    max-height: 0;
+    overflow: hidden;
+    padding-left: clamp(.75rem, 2vw, 2rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 320ms cubic-bezier(.2,.75,.25,1), max-height 320ms cubic-bezier(.2,.75,.25,1), opacity 220ms ease, padding 320ms cubic-bezier(.2,.75,.25,1), visibility 0s linear 320ms;
+  }
+
+  .site-menu__group[open] .site-menu__children {
+    grid-template-rows: 1fr;
+    max-height: 8rem;
+    padding-top: .15rem;
+    padding-bottom: .7rem;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .site-menu__children-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .site-menu__children-inner a {
+    display: block;
+    margin-top: .5rem;
   }
 
   .site-menu__children a {
@@ -370,6 +399,7 @@ import ArrowIcon from "./ArrowIcon.astro";
   }
   @media (prefers-reduced-motion: reduce) {
     .site-menu__chevron,
+    .site-menu__children,
     .menu-toggle__lines,
     .menu-toggle__sigma,
     .menu-toggle__close { transition: none; }

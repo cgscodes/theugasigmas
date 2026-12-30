@@ -62,6 +62,7 @@ const hasVideo = Boolean(videoSrc);
     const usePoster = (message: string) => {
       video.pause();
       media.dataset.playing = "false";
+      media.dataset.videoVisible = "false";
       toggle.hidden = true;
       status.textContent = message;
     };
@@ -75,11 +76,13 @@ const hasVideo = Boolean(videoSrc);
       try {
         await video.play();
         media.dataset.playing = "true";
+        media.dataset.videoVisible = "true";
         toggle.hidden = false;
         toggleLabel.textContent = "Pause montage";
         status.textContent = "Muted chapter montage playing.";
       } catch {
         media.dataset.playing = "false";
+        media.dataset.videoVisible = "false";
         toggle.hidden = false;
         toggleLabel.textContent = "Play montage";
         status.textContent = "Montage did not start. The still image is shown.";
@@ -146,7 +149,7 @@ const hasVideo = Boolean(videoSrc);
     opacity: 0;
   }
 
-  .hero-media[data-playing="true"] .hero-media__video {
+  .hero-media[data-video-visible="true"] .hero-media__video {
     opacity: 1;
   }
 

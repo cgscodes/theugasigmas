@@ -1,0 +1,49 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import LineageArchive from "../components/LineageArchive.astro";
+
+export const prerender = false;
+Astro.response.headers.set("Cache-Control", "private, no-store, max-age=0");
+Astro.response.headers.set("Pragma", "no-cache");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#19468D" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Password-protected Zeta Nu lineage archive access." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,600&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+    <title>Lineage Archive | Zeta Nu</title>
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main" class="lineage-page">
+      <section class="lineage-heading section-wrap" aria-labelledby="lineage-title">
+        <h1 id="lineage-title">Lineage<br /><em>archive.</em></h1>
+        <p class="lineage-heading__intro">A password is required to view the chapter’s private archive.</p>
+      </section>
+      <LineageArchive />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  :global(:root){--blue:#19468d;--paper:#f8f7f3;--white:#fff;--gray:#bcbebe;--ink:#1f1e1e;color:var(--ink);background:var(--paper);font-family:Montserrat,Arial,sans-serif;font-synthesis:none}
+  :global(*){box-sizing:border-box}
+  :global(body){min-width:20rem;margin:0}
+  .section-wrap{width:min(100% - 3rem,78rem);margin-inline:auto}
+  .lineage-page{min-height:calc(100svh - 11.75rem)}
+  .lineage-heading{padding-block:clamp(4rem,9vw,8rem) 2.5rem}
+  .eyebrow{margin:0 0 1rem;color:var(--blue);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  h1{margin:0;color:var(--blue);font-family:Unbounded,Arial,sans-serif;font-size:clamp(3.5rem,10vw,8rem);letter-spacing:-.09em;line-height:.95}
+  h1 em{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;letter-spacing:-.05em}
+  .lineage-heading__intro{max-width:34rem;margin:1.5rem 0 0;font-size:.9rem;line-height:1.7}
+</style>

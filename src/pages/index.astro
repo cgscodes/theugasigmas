@@ -1,6 +1,9 @@
 ---
 import HeroMedia from "../components/HeroMedia.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+export const prerender = true;
 
 // Add verified chapter media only after the chapter approves the footage and poster.
 const heroVideo = "/media/hero-montage.mp4";
@@ -44,7 +47,7 @@ const heroPoster: string | undefined = undefined;
       </section>
 
       <section class="intro section-wrap" id="about" aria-labelledby="intro-title">
-        <p class="eyebrow eyebrow--blue">Brotherhood, scholarship, and service</p>
+
         <h2 id="intro-title">Zeta Nu has called Georgia home since 1974.</h2>
         <p class="intro__copy">Chartered at the University of Georgia on November 9, 1974, Zeta Nu brings brotherhood, scholarship, and service to campus and the Athens community.</p>
       </section>
@@ -79,13 +82,7 @@ const heroPoster: string | undefined = undefined;
       </section>
     </main>
 
-    <footer class="site-footer section-wrap">
-      <a class="wordmark" href="/">ZETA NU</a>
-      <p>Phi Beta Sigma Fraternity, Inc. · University of Georgia</p>
-      <a href="https://www.instagram.com/theugasigmas/">Instagram <span aria-hidden="true">↗</span></a>
-      <a href="mailto:theugasigmas@gmail.com">Contact <span aria-hidden="true">↗</span></a>
-      <a href="/lineage">Lineage archive</a>
-    </footer>
+    <SiteFooter />
 
   </body>
 </html>
@@ -294,26 +291,6 @@ const heroPoster: string | undefined = undefined;
 
   .button--light { color: var(--black); background: var(--white); }
 
-  .site-footer {
-    display: flex;
-    min-height: 8rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .site-footer p { font-size: 0.75rem; }
-  .site-footer .wordmark { color: var(--blue); font-size: 1rem; font-weight: 800; letter-spacing: 0.045em; text-decoration: none; }
-
-  .site-footer a {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-
   @media (max-width: 700px) {
     .president-welcome__inner { grid-template-columns: 1fr; gap: 2rem; }
     .president-welcome__portrait { min-height: 22rem; order: 2; }
@@ -321,7 +298,6 @@ const heroPoster: string | undefined = undefined;
     .story-card:nth-child(2) { margin-top: 0; }
     .story-card__media,
     .story-card:nth-child(2) .story-card__media { min-height: 15rem; }
-    .site-footer { align-items: flex-start; flex-direction: column; padding-block: 2.5rem; }
   }
 
 </style>

@@ -1,0 +1,274 @@
+---
+const archiveConfigured = Boolean(
+  import.meta.env.SUPABASE_URL &&
+  import.meta.env.SUPABASE_ANON_KEY &&
+  import.meta.env.SUPABASE_LINEAGE_EMAIL,
+);
+---
+
+<section class="lineage-access section-wrap" data-lineage-archive data-lineage-configured={String(archiveConfigured)} aria-label="Lineage archive access">
+  <div class="lineage-access__panel">
+    <div class="lineage-access__gate" data-lineage-gate>
+      <form class="lineage-access__form" data-lineage-form>
+        <label for="lineage-password">Archive password</label>
+        <div class="lineage-access__input-row">
+          <input id="lineage-password" name="password" type="password" autocomplete="current-password" required disabled />
+          <button type="submit" disabled>Unlock archive <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="lineage-access__message" data-lineage-message role="status" aria-live="polite">{archiveConfigured ? "" : "Archive setup is pending. No private records are stored on this website."}</p>
+      </form>
+    </div>
+
+    <div class="lineage-access__content" data-lineage-content hidden>
+      <div class="lineage-access__content-heading">
+        <div><p class="eyebrow">Private archive</p><h2 id="lineage-access-title-open">Zeta Nu lineage.</h2></div>
+        <button class="lineage-access__signout" type="button" data-lineage-signout>Sign out</button>
+      </div>
+      <div class="lineage-browser">
+        <div class="lineage-browser__toolbar">
+          <div class="lineage-browser__search-wrap">
+            <label class="lineage-browser__label" for="lineage-search">Search a line or brother</label>
+            <input class="lineage-browser__search" id="lineage-search" type="search" placeholder="Name, line, or year" autocomplete="off" data-lineage-search />
+          </div>
+          <button class="lineage-browser__filter-toggle" type="button" data-lineage-filter-toggle aria-expanded="false" aria-controls="lineage-filters">
+            <span aria-hidden="true">☷</span> Filters <span class="lineage-browser__chevron" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <div class="lineage-browser__filters" id="lineage-filters" data-lineage-filters hidden>
+          <label>Season
+            <select data-lineage-season>
+              <option value="all">All seasons</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="fall">Fall</option>
+              <option value="winter">Winter</option>
+            </select>
+          </label>
+          <label>Year
+            <select data-lineage-year><option value="all">All years</option></select>
+          </label>
+          <button class="lineage-browser__clear" type="button" data-lineage-clear>Clear filters</button>
+        </div>
+        <p class="lineage-browser__status" data-lineage-status role="status" aria-live="polite"></p>
+        <div class="lineage-browser__results" data-lineage-results aria-label="Lineage by class"></div>
+        <p class="lineage-browser__source">Source: chapter lineage archive provided for this private page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type LineageMember = { number?: string; name: string; nickname?: string };
+  type LineageClass = { term: string; lineName: string; members: LineageMember[] };
+  const archive = document.querySelector<HTMLElement>("[data-lineage-archive]");
+
+  if (archive && archive.dataset.lineageConfigured === "true") {
+    const form = archive.querySelector<HTMLFormElement>("[data-lineage-form]")!;
+    const passwordField = archive.querySelector<HTMLInputElement>("#lineage-password")!;
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const message = archive.querySelector<HTMLElement>("[data-lineage-message]")!;
+    const gate = archive.querySelector<HTMLElement>("[data-lineage-gate]")!;
+    const content = archive.querySelector<HTMLElement>("[data-lineage-content]")!;
+    const status = archive.querySelector<HTMLElement>("[data-lineage-status]")!;
+    const results = archive.querySelector<HTMLElement>("[data-lineage-results]")!;
+    const search = archive.querySelector<HTMLInputElement>("[data-lineage-search]")!;
+    const filterToggle = archive.querySelector<HTMLButtonElement>("[data-lineage-filter-toggle]")!;
+    const filterPanel = archive.querySelector<HTMLElement>("[data-lineage-filters]")!;
+    const seasonFilter = archive.querySelector<HTMLSelectElement>("[data-lineage-season]")!;
+    const yearFilter = archive.querySelector<HTMLSelectElement>("[data-lineage-year]")!;
+    const clearFilters = archive.querySelector<HTMLButtonElement>("[data-lineage-clear]")!;
+    let classes: LineageClass[] = [];
+    passwordField.disabled = false;
+    submitButton.disabled = false;
+
+    const renderClasses = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      const visible = classes.filter((entry) => {
+        const searchable = [entry.term, entry.lineName, ...entry.members.flatMap((member) => [member.name, member.nickname ?? ""])].join(" ").toLocaleLowerCase();
+        const [season, year] = entry.term.split(" ");
+        return searchable.includes(query) &&
+          (seasonFilter.value === "all" || season.toLocaleLowerCase() === seasonFilter.value) &&
+          (yearFilter.value === "all" || year === yearFilter.value);
+      });
+
+      results.replaceChildren();
+      status.textContent = `${visible.length} classes shown · ${classes.length} total`;
+
+      for (const entry of visible) {
+        const card = document.createElement("article");
+        card.className = "lineage-class";
+        const cardHeader = document.createElement("div");
+        cardHeader.className = "lineage-class__header";
+        const term = document.createElement("p");
+        term.className = "lineage-class__term";
+        const termParts = entry.term.match(/^(.*?)(\s+)(\d{4})$/);
+        if (termParts) {
+          const season = document.createElement("strong");
+          season.textContent = termParts[1];
+          term.append(season, document.createTextNode(termParts[2]));
+          const year = document.createElement("strong");
+          year.textContent = termParts[3];
+          term.append(year);
+        } else {
+          term.textContent = entry.term;
+        }
+        const index = document.createElement("span");
+        index.className = "lineage-class__index";
+        index.textContent = String(classes.indexOf(entry) + 1).padStart(2, "0");
+        index.setAttribute("aria-label", `Archive entry ${classes.indexOf(entry) + 1}`);
+        const title = document.createElement("h3");
+        title.textContent = entry.lineName || "Line name not listed";
+        const memberList = document.createElement("ol");
+        memberList.className = "lineage-class__members";
+
+        for (const member of entry.members) {
+          const item = document.createElement("li");
+          const name = document.createElement("span");
+          name.textContent = member.name;
+          item.append(name);
+          if (member.nickname) {
+            const nickname = document.createElement("span");
+            nickname.className = "lineage-class__nickname";
+            nickname.textContent = `s.k.a. ${member.nickname}`;
+            item.append(nickname);
+          }
+          memberList.append(item);
+        }
+
+        cardHeader.append(term, index);
+        card.append(cardHeader, title, memberList);
+        results.append(card);
+      }
+
+      if (!visible.length) {
+        const empty = document.createElement("p");
+        empty.className = "lineage-browser__empty";
+        empty.textContent = "No lineage entries match that search.";
+        results.append(empty);
+      }
+    };
+
+    const loadArchive = async () => {
+      const response = await fetch("/api/lineage/data", { credentials: "same-origin", cache: "no-store" });
+      if (response.status === 401) return false;
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error ?? "The lineage archive could not be loaded.");
+      const data = result as { cohorts?: LineageClass[] };
+      if (!Array.isArray(data.cohorts)) throw new Error("The private lineage data file is not valid.");
+      classes = data.cohorts.filter((entry) => typeof entry.term === "string" && Array.isArray(entry.members));
+      const years = [...new Set(classes.map((entry) => entry.term.split(" ").at(-1)).filter((year): year is string => Boolean(year)))].sort((a, b) => Number(b) - Number(a));
+      yearFilter.replaceChildren(new Option("All years", "all"), ...years.map((year) => new Option(year, year)));
+      gate.hidden = true;
+      content.hidden = false;
+      renderClasses();
+      search.focus();
+      return true;
+    };
+
+    loadArchive().catch((error: unknown) => {
+      status.textContent = error instanceof Error ? error.message : "The lineage archive could not be loaded.";
+    });
+
+    search.addEventListener("input", renderClasses);
+    seasonFilter.addEventListener("change", renderClasses);
+    yearFilter.addEventListener("change", renderClasses);
+    filterToggle.addEventListener("click", () => {
+      const open = filterToggle.getAttribute("aria-expanded") !== "true";
+      filterToggle.setAttribute("aria-expanded", String(open));
+      filterPanel.hidden = !open;
+    });
+    clearFilters.addEventListener("click", () => {
+      search.value = "";
+      seasonFilter.value = "all";
+      yearFilter.value = "all";
+      renderClasses();
+      search.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitButton.disabled = true;
+      message.textContent = "Checking password…";
+      try {
+        const response = await fetch("/api/lineage/login", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: passwordField.value }),
+        });
+        passwordField.value = "";
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          message.textContent = result.error ?? "That password wasn’t accepted. Try again.";
+          passwordField.focus();
+          return;
+        }
+        message.textContent = "";
+        await loadArchive();
+      } catch (error) {
+        message.textContent = error instanceof Error ? error.message : "Archive setup is unavailable.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    archive.querySelector<HTMLButtonElement>("[data-lineage-signout]")?.addEventListener("click", async () => {
+      await fetch("/api/lineage/logout", { method: "POST", credentials: "same-origin", cache: "no-store" });
+      classes = [];
+      results.replaceChildren();
+      content.hidden = true;
+      gate.hidden = false;
+      message.textContent = "You have signed out of the lineage archive.";
+      passwordField.focus();
+    });
+  }
+</script>
+
+<style>
+  .lineage-access{padding-bottom:clamp(4rem,8vw,7rem)}
+  .lineage-access__panel{padding:clamp(1.5rem,4vw,4rem);border:1px solid var(--gray);background:#eeede8}
+  .lineage-access__gate{display:grid;grid-template-columns:1fr;justify-items:start;padding-inline:calc(clamp(1.5rem,4vw,4rem) + .35rem)}
+  .lineage-access__gate[hidden],.lineage-access__content[hidden]{display:none}
+  .eyebrow{margin:0 0 .75rem;color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  h2{margin:0;color:var(--blue);font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;letter-spacing:-.04em;line-height:1}
+  .lineage-access__copy{max-width:34ch;margin:1rem 0 0;font-size:.85rem;line-height:1.7}
+  .lineage-access__form{display:grid;width:min(100%,42rem);gap:.65rem}
+  .lineage-access__form label,.lineage-browser__label{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .lineage-access__input-row{display:flex;gap:.5rem}
+  .lineage-access__input-row input,.lineage-browser__search{min-width:0;min-height:3.2rem;flex:1;padding:.75rem 1rem;border:1px solid var(--gray);border-radius:0;background:var(--white);font:inherit}
+  .lineage-access__input-row button,.lineage-access__signout{display:inline-flex;min-height:3.2rem;align-items:center;justify-content:center;gap:.75rem;padding:.75rem 1rem;border:0;color:var(--white);background:var(--blue);font:inherit;font-size:.68rem;font-weight:700;cursor:pointer}
+  .lineage-access__input-row button:disabled{opacity:.55;cursor:not-allowed}
+  .lineage-access__message{min-height:1.25em;margin:.25rem 0 0;font-size:.72rem;line-height:1.6}
+  .lineage-access__content-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .lineage-access__signout{min-height:2.5rem}
+  .lineage-browser{padding-top:2.5rem}
+  .lineage-browser__toolbar{display:flex;width:min(100%,48rem);align-items:end;gap:.75rem}
+  .lineage-browser__search-wrap{min-width:0;flex:1}
+  .lineage-browser__label{display:block;margin-bottom:.55rem;color:var(--blue)}
+  .lineage-browser__search{width:min(100%,34rem);flex:auto}
+  .lineage-browser__filter-toggle{display:inline-flex;min-height:3.2rem;align-items:center;gap:.5rem;padding:.65rem .9rem;border:1px solid var(--blue);color:var(--blue);background:transparent;font:inherit;font-size:.66rem;font-weight:700;cursor:pointer}
+  .lineage-browser__chevron{transition:transform .2s ease}
+  .lineage-browser__filter-toggle[aria-expanded="true"] .lineage-browser__chevron{transform:rotate(180deg)}
+  .lineage-browser__filters{display:flex;width:min(100%,48rem);align-items:end;gap:.75rem;padding:1rem;margin-top:.75rem;border:1px solid var(--gray);background:var(--paper)}
+  .lineage-browser__filters[hidden]{display:none}
+  .lineage-browser__filters label{display:grid;flex:1;gap:.45rem;color:var(--blue);font-size:.63rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .lineage-browser__filters select{min-height:2.75rem;padding:.6rem .7rem;border:1px solid var(--gray);border-radius:0;background:var(--white);font:inherit;font-size:.7rem;text-transform:none}
+  .lineage-browser__clear{min-height:2.75rem;padding:.6rem .8rem;border:0;color:var(--blue);background:transparent;font:inherit;font-size:.66rem;font-weight:700;text-decoration:underline;cursor:pointer}
+  .lineage-browser__status{margin:1rem 0;color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .lineage-browser__results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .lineage-class{min-width:0;padding:1.25rem;border:1px solid var(--gray);background:var(--paper);transition:border-color .2s ease,transform .2s ease}
+  .lineage-class:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .lineage-class__header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .lineage-class__term{margin:0 0 .5rem;color:var(--blue);font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+  .lineage-class__term strong{font-weight:800}
+  .lineage-class__index{color:#85827d;font-family:"Bodoni Moda",Georgia,serif;font-size:1.35rem;line-height:1}
+  .lineage-class h3{margin:0 0 .4rem;color:var(--ink);font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:400;line-height:1.12}
+  .lineage-class__members{display:grid;gap:.55rem;padding-left:1.4rem;margin:0;list-style:decimal}
+  .lineage-class__members li{padding-left:.15rem;font-size:.72rem;line-height:1.45}
+  .lineage-class__members li::marker{color:var(--blue);font-size:.68rem;font-weight:700}
+  .lineage-class__nickname{display:block;color:#5d5b58;font-family:"Bodoni Moda",Georgia,serif;font-size:.78rem;font-style:italic}
+  .lineage-browser__empty{grid-column:1/-1;padding:1.5rem;border:1px solid var(--gray)}
+  .lineage-browser__source{margin:1.5rem 0 0;color:#5d5b58;font-size:.62rem}
+  @media(max-width:760px){.lineage-access__input-row{flex-direction:column}.lineage-access__input-row button{width:100%}.lineage-browser__toolbar{align-items:stretch;flex-direction:column}.lineage-browser__filter-toggle{justify-content:center}.lineage-browser__filters{align-items:stretch;flex-direction:column}.lineage-browser__results{grid-template-columns:1fr}.lineage-access__content-heading{align-items:flex-start;flex-direction:column}}
+</style>

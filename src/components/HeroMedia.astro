@@ -12,9 +12,7 @@ const hasVideo = Boolean(videoSrc);
   {poster ? (
     <img class="hero-media__poster" src={poster} alt="" fetchpriority="high" />
   ) : (
-    <div class="hero-media__placeholder" aria-hidden="true">
-      <span>Approved chapter still placeholder</span>
-    </div>
+    <div class="hero-media__placeholder" aria-hidden="true"></div>
   )}
 
   {hasVideo && (
@@ -150,10 +148,6 @@ const hasVideo = Boolean(videoSrc);
     opacity: 1;
   }
 
-  .hero-media[data-playing="true"] .hero-media__placeholder span {
-    opacity: 0;
-  }
-
   .hero-media__placeholder {
     display: grid;
     place-items: center;
@@ -170,18 +164,6 @@ const hasVideo = Boolean(videoSrc);
     height: 100%;
     background: var(--sigma-gray);
     content: "";
-  }
-
-  .hero-media__placeholder span {
-    position: absolute;
-    z-index: 1;
-    right: 4%;
-    bottom: 2rem;
-    color: var(--black);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .hero-media__blend {

@@ -202,6 +202,7 @@ import ArrowIcon from "./ArrowIcon.astro";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr);
     background: var(--white);
+    transition: transform 760ms cubic-bezier(.2,.75,.25,1) 130ms;
   }
 
   .site-menu__tile { min-width: 0; min-height: 0; }
@@ -293,7 +294,8 @@ import ArrowIcon from "./ArrowIcon.astro";
   .site-navigation[data-motion="closing"] .site-menu__quote { opacity: 0; transform: translate3d(0, 2rem, 0); transition-delay: 60ms; }
   .site-navigation[data-motion="closing"] .site-menu__image { opacity: .7; transform: translate3d(7%, 0, 0) scale(1.02); transition-delay: 70ms; }
   .site-navigation[data-motion="closing"] .site-menu__brand { opacity: 0; transform: translate3d(0, 2rem, 0); transition-delay: 140ms; }
-  .site-navigation[data-motion="closing"] .site-menu__nav { opacity: .72; transform: translate3d(5%, 0, 0); transition-delay: 130ms; }
+  .site-navigation[data-motion="closing"] .site-menu__nav { opacity: 0; transform: translate3d(100%, 0, 0); transition-delay: 130ms; }
+  .site-navigation[data-motion="closing"] .site-menu__tiles { transform: translate3d(-100%, 0, 0); }
   .site-menu__inner { display: grid; width: 100%; max-height: 100%; gap: clamp(.7rem, 2.2vh, 1.4rem); overflow-y: auto; padding-right: .5rem; }
 
   .site-menu__link,
@@ -362,6 +364,8 @@ import ArrowIcon from "./ArrowIcon.astro";
     .site-menu__contact { padding: 1rem; }
     .site-menu__quote p { font-size: clamp(1.05rem, 5vw, 1.35rem); }
     .site-menu__contact { font-size: .68rem; }
+    .site-navigation[data-motion="closing"] .site-menu__nav { transform: translate3d(0, -100%, 0); }
+    .site-navigation[data-motion="closing"] .site-menu__tiles { transform: translate3d(0, 100%, 0); }
 
   }
   @media (prefers-reduced-motion: reduce) {

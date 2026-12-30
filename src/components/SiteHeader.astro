@@ -111,6 +111,36 @@ import ArrowIcon from "./ArrowIcon.astro";
       if (event.key === "Escape" && navigation.open && navigation.dataset.motion !== "closing") navigationToggle.click();
     });
   }
+
+  document.querySelectorAll<HTMLDetailsElement>(".site-menu__group").forEach((group) => {
+    const summary = group.querySelector<HTMLElement>(":scope > summary");
+    let closeTimer: ReturnType<typeof window.setTimeout> | undefined;
+    if (!summary) return;
+
+    summary.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) return;
+      event.preventDefault();
+      window.clearTimeout(closeTimer);
+
+      if (!group.open) {
+        group.open = true;
+        delete group.dataset.submenuMotion;
+        return;
+      }
+
+      if (group.dataset.submenuMotion === "closing") {
+        delete group.dataset.submenuMotion;
+        return;
+      }
+
+      group.dataset.submenuMotion = "closing";
+      const closeDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320;
+      closeTimer = window.setTimeout(() => {
+        group.open = false;
+        delete group.dataset.submenuMotion;
+      }, closeDelay);
+    });
+  });
 </script>
 <style>
   .skip-link {
@@ -336,7 +366,7 @@ import ArrowIcon from "./ArrowIcon.astro";
     transition: transform 160ms ease;
   }
 
-  .site-menu__group[open] .site-menu__chevron { transform: rotate(180deg); }
+  .site-menu__group[open]:not([data-submenu-motion="closing"]) .site-menu__chevron { transform: rotate(180deg); }
 
   .site-menu__children {
     display: grid;
@@ -349,7 +379,7 @@ import ArrowIcon from "./ArrowIcon.astro";
     transition: grid-template-rows 320ms cubic-bezier(.2,.75,.25,1), max-height 320ms cubic-bezier(.2,.75,.25,1), opacity 220ms ease, padding 320ms cubic-bezier(.2,.75,.25,1), visibility 0s linear 320ms;
   }
 
-  .site-menu__group[open] .site-menu__children {
+  .site-menu__group[open]:not([data-submenu-motion="closing"]) .site-menu__children {
     grid-template-rows: 1fr;
     max-height: 8rem;
     padding-top: .15rem;

@@ -4,8 +4,12 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const galleryDirectory = join(process.cwd(), "public", "media", "gallery");
+const excludedGalleryFiles = new Set([
+  "2e13fd_44f7ce46698e4166b191290fdc226fab~mv2.jpg",
+  "2e13fd_4c2c812f83194c0c938844d96aea509f~mv2.jpg",
+]);
 const galleryFiles = readdirSync(galleryDirectory)
-  .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
+  .filter((file) => /\.(jpe?g|png|webp)$/i.test(file) && !excludedGalleryFiles.has(file))
   .sort((a, b) => statSync(join(galleryDirectory, b)).size - statSync(join(galleryDirectory, a)).size || a.localeCompare(b, undefined, { numeric: true }));
 
 const photos = galleryFiles.map((file, index) => {

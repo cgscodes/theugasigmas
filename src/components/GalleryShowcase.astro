@@ -83,6 +83,26 @@ const photos = galleryFiles.map((file, index) => {
     let featuredIndex = 0;
     let viewerIndex = 0;
     let viewerOpener = null;
+    let ignoreFeaturedClickUntil = 0;
+
+    const enableHorizontalSwipe = (element, onSwipe, onSwiped = () => {}) => {
+      if (!element) return;
+      let touchStart = null;
+      element.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) return;
+        touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+      }, { passive: true });
+      element.addEventListener("touchend", (event) => {
+        if (!touchStart || !event.changedTouches.length) return;
+        const deltaX = event.changedTouches[0].clientX - touchStart.x;
+        const deltaY = event.changedTouches[0].clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(deltaX) < 44 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+        onSwipe(deltaX < 0 ? 1 : -1);
+        onSwiped();
+      }, { passive: true });
+      element.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+    };
 
     const showPhoto = (index) => {
       featuredIndex = (index + featuredCards.length) % featuredCards.length;
@@ -109,7 +129,11 @@ const photos = galleryFiles.map((file, index) => {
     };
 
     indexButtons.forEach((button) => button.addEventListener("click", () => showPhoto(Number(button.dataset.galleryIndex))));
-    featuredCards.forEach((button) => button.addEventListener("click", () => openViewer(Number(button.dataset.galleryFeatured), button)));
+    enableHorizontalSwipe(galleryShowcase.querySelector(".gallery-carousel"), (step) => showPhoto(featuredIndex + step), () => { ignoreFeaturedClickUntil = Date.now() + 500; });
+    featuredCards.forEach((button) => button.addEventListener("click", () => {
+      if (Date.now() < ignoreFeaturedClickUntil) return;
+      openViewer(Number(button.dataset.galleryFeatured), button);
+    }));
     galleryShowcase.querySelector("[data-gallery-open]")?.addEventListener("click", () => dialog.showModal());
     galleryShowcase.querySelector("[data-gallery-close]")?.addEventListener("click", () => dialog.close());
 
@@ -124,6 +148,7 @@ const photos = galleryFiles.map((file, index) => {
     galleryShowcase.querySelector("[data-gallery-viewer-close]")?.addEventListener("click", () => viewer.close());
     galleryShowcase.querySelector("[data-gallery-previous]")?.addEventListener("click", () => showViewerPhoto(viewerIndex - 1));
     galleryShowcase.querySelector("[data-gallery-next]")?.addEventListener("click", () => showViewerPhoto(viewerIndex + 1));
+    enableHorizontalSwipe(galleryShowcase.querySelector(".gallery-viewer__figure"), (step) => showViewerPhoto(viewerIndex + step));
     viewer.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
@@ -152,7 +177,7 @@ const photos = galleryFiles.map((file, index) => {
   .gallery-showcase__heading h2,.gallery-dialog__header h2{margin:0;color:var(--blue);font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;letter-spacing:-.04em;line-height:1}
   .gallery-showcase__heading h2 em{font-style:italic}
   .gallery-open-button{display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 1.1rem;border:0;color:var(--white);background:var(--blue);font:inherit;font-size:.7rem;font-weight:700;cursor:pointer}
-  .gallery-carousel{position:relative;display:grid;min-height:clamp(20rem,37vw,34rem);place-items:center;overflow:hidden;background:#eeede8}
+  .gallery-carousel{position:relative;display:grid;min-height:clamp(20rem,37vw,34rem);place-items:center;overflow:hidden;background:#eeede8;touch-action:pan-y}
   .gallery-now-playing{position:relative;width:min(100%,62rem);height:clamp(18rem,34vw,30rem);perspective:1100px}
   .gallery-now-playing__card{position:absolute;top:50%;left:50%;width:clamp(13rem,31vw,26rem);height:clamp(15rem,30vw,25rem);padding:.55rem;overflow:hidden;border:0;background:#fbfaf7;box-shadow:0 1.3rem 3rem rgb(31 30 30 / 22%);cursor:pointer;transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.75,.2,1),opacity .4s ease;opacity:0;z-index:0}
   .gallery-now-playing__card[data-position="0"]{transform:translate(-50%,-50%) scale(1);opacity:1;z-index:5;cursor:pointer}
@@ -198,7 +223,7 @@ const photos = galleryFiles.map((file, index) => {
   .gallery-viewer__stage{display:grid;min-height:0;grid-template-columns:3.2rem minmax(0,1fr) 3.2rem;align-items:center;gap:clamp(.6rem,3vw,2.5rem)}
   .gallery-viewer__arrow{display:grid;width:3.2rem;height:3.2rem;place-items:center;border:1px solid rgb(255 255 255 / 50%);border-radius:50%;color:var(--white);background:transparent;font:inherit;font-size:1.2rem;cursor:pointer;transition:color .2s ease,background .2s ease}
   .gallery-viewer__arrow:hover{color:var(--ink);background:var(--white)}
-  .gallery-viewer__figure{display:grid;min-width:0;min-height:0;width:100%;height:100%;place-items:center;margin:0}
+  .gallery-viewer__figure{display:grid;touch-action:pan-y;min-width:0;min-height:0;width:100%;height:100%;place-items:center;margin:0}
   .gallery-viewer__image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-width:0;min-height:0;object-fit:contain}
   .gallery-viewer__hint{margin:-.1rem 0 0;color:rgb(255 255 255 / 65%);font-size:.58rem;text-align:center}
   .gallery-empty{padding:2rem;border:1px dashed var(--gray)}

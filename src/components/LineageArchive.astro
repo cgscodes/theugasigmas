@@ -272,7 +272,7 @@ const archiveConfigured = Boolean(
   .lineage-class__members{display:grid;gap:.55rem;padding-left:1.4rem;margin:0;list-style:decimal}
   .lineage-class__members li{padding-left:.15rem;font-size:.72rem;line-height:1.45}
   .lineage-class__members li::marker{color:var(--blue);font-size:.68rem;font-weight:700}
-  .lineage-class__nickname{display:inline;color:#5d5b58;font-family:"Bodoni Moda",Georgia,serif;font-size:.78rem;font-style:italic}.lineage-class__aka{color:var(--blue);font-style:normal;font-weight:700}
+  :global(.lineage-class__nickname){display:inline;color:#5d5b58;font-family:"Bodoni Moda",Georgia,serif;font-size:.78rem;font-style:italic}:global(.lineage-class__aka){color:var(--blue);font-style:normal;font-weight:700}
   .lineage-browser__empty{grid-column:1/-1;padding:1.5rem;border:1px solid var(--gray)}
   .lineage-browser__source{margin:1.5rem 0 0;color:#5d5b58;font-size:.62rem}
   @media(max-width:760px){.lineage-access__input-row{flex-direction:column}.lineage-access__input-row button{width:100%}.lineage-browser__toolbar{align-items:stretch;flex-direction:column}.lineage-browser__filter-toggle{justify-content:center}.lineage-browser__filters{align-items:stretch;flex-direction:column}.lineage-browser__results{grid-template-columns:1fr}.lineage-access__content-heading{align-items:flex-start;flex-direction:column}}

@@ -15,11 +15,9 @@ const year = new Date().getFullYear();
       </nav>
     </div>
 
-    <div class="site-footer__motto">
-      <p class="site-footer__eyebrow">Our mission</p>
-      <p class="site-footer__mission">The brothers of Phi Beta Sigma are the Fraternity’s most valuable resource and strength. They are the primary means by which the Fraternity’s objectives will be achieved.</p>
-      <p class="site-footer__eyebrow">Our guiding motto</p>
-      <p class="site-footer__statement">Culture for Service<br />and Service for Humanity.</p>
+    <div class="site-footer__mission-block">
+      <p class="site-footer__eyebrow">Mission Statement</p>
+      <p class="site-footer__mission">The brothers of Phi Beta Sigma are the Fraternity’s most valuable resource and strength. They are the primary means by which the Phi Beta Sigma objectives will be achieved. In order to accomplish the Fraternity’s objectives, it is essential that systems are instituted that effectively embody “Culture For Service and Service For Humanity” and promote brotherhood, scholarship and service.</p>
     </div>
 
     <div class="site-footer__bottom">
@@ -43,15 +41,14 @@ const year = new Date().getFullYear();
   .site-footer__links a,.site-footer__developer{display:inline-flex;align-items:center;gap:.35rem;color:var(--white,#fff);font-size:.68rem;font-weight:700;text-decoration:none;text-transform:uppercase}
   .site-footer__links a:hover,.site-footer__developer:hover{text-decoration:underline;text-underline-offset:.25em}
   .site-footer__instagram-icon{width:1.15rem;height:1.15rem;color:#fff}
-  .site-footer__motto{padding-block:clamp(2rem,5vw,4rem)}
+  .site-footer__mission-block{padding-block:clamp(2rem,5vw,4rem)}
   .site-footer__eyebrow{margin:0 0 .8rem;color:#aebfe0;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-  .site-footer__mission{max-width:56ch;margin:0 0 2rem;color:rgb(255 255 255 / 78%);font-size:clamp(.82rem,1.35vw,1rem);line-height:1.7}
-  .site-footer__statement{margin:0;color:#fff;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2rem,5.5vw,5.25rem);font-weight:400;letter-spacing:-.045em;line-height:1.02}
+  .site-footer__mission{max-width:72ch;margin:0;color:rgb(255 255 255 / 82%);font-size:clamp(.9rem,1.4vw,1.05rem);line-height:1.75}
   .site-footer__bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid rgb(255 255 255 / 24%)}
   .site-footer__bottom>p{margin:0;color:rgb(255 255 255 / 65%);font-size:.62rem}
   .site-footer__developer{color:rgb(255 255 255 / 82%);font-size:.62rem;text-transform:none}
   .site-footer__developer svg{width:1rem;height:1rem}
   .site-footer__developer strong{color:#fff}
   .site-footer a:focus-visible{outline:3px solid #e3b94f;outline-offset:4px}
-  @media(max-width:760px){.site-footer{padding-inline:1.25rem}.site-footer__top{grid-template-columns:1fr;gap:1rem;padding-bottom:1.6rem}.site-footer__credit{grid-column:auto}.site-footer__links{grid-column:auto;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;padding-top:.5rem}.site-footer__motto{padding-block:2rem}.site-footer__bottom{align-items:flex-start;flex-direction:column}.site-footer__statement{font-size:clamp(2rem,9vw,3.4rem)}}
+  @media(max-width:760px){.site-footer{padding-inline:1.25rem}.site-footer__top{grid-template-columns:1fr;gap:1rem;padding-bottom:1.6rem}.site-footer__credit{grid-column:auto}.site-footer__links{grid-column:auto;grid-row:auto;justify-content:flex-start;flex-wrap:wrap;padding-top:.5rem}.site-footer__mission-block{padding-block:2rem}.site-footer__bottom{align-items:flex-start;flex-direction:column}}
 </style>

@@ -1,5 +1,6 @@
 ---
 import ArrowIcon from "../components/ArrowIcon.astro";
+import Analytics from "@vercel/analytics/astro";
 import HeroMedia from "../components/HeroMedia.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -15,6 +16,7 @@ const heroPoster: string | undefined = undefined;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <Analytics />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <meta name="description" content="The Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc. at the University of Georgia." />

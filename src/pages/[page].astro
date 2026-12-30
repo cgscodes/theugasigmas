@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import ArrowIcon from "../components/ArrowIcon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -126,7 +127,9 @@ if (!page) return Astro.redirect("/national-history");
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <Analytics />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <title>{page.title} — Zeta Nu Chapter</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

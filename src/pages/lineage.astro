@@ -1,4 +1,5 @@
 ---
+import Analytics from "@vercel/analytics/astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import LineageArchive from "../components/LineageArchive.astro";
@@ -13,6 +14,7 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <Analytics />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <meta name="robots" content="noindex, nofollow" />

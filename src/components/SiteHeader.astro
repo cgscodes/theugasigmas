@@ -46,6 +46,7 @@ import ArrowIcon from "./ArrowIcon.astro";
                   <div class="site-menu__children-inner">
                     <a href="/national-history">National History</a>
                     <a href="/copy-of-national-history">The Founders</a>
+                    <a href="https://phibetasigma1914.org/about/sigma-membership/" target="_blank" rel="noreferrer">Become a Sigma <ArrowIcon direction="up-right" /></a>
                   </div>
                 </div>
               </details>
@@ -141,6 +142,22 @@ import ArrowIcon from "./ArrowIcon.astro";
       }, closeDelay);
     });
   });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("has-page-motion");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        (entry.target as HTMLElement).dataset.revealVisible = "true";
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -5% 0px" });
+
+    document.querySelectorAll<HTMLElement>("main > section, main img").forEach((element) => {
+      element.dataset.scrollReveal = "true";
+      revealObserver.observe(element);
+    });
+  }
 </script>
 <style>
   .skip-link {
@@ -406,6 +423,28 @@ import ArrowIcon from "./ArrowIcon.astro";
     font-weight: 500;
     line-height: 1.3;
     text-decoration: none;
+  }
+
+  :global(html.has-page-motion main h1) {
+    animation: page-title-arrive 520ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  :global(html.has-page-motion main > section[data-scroll-reveal]),
+  :global(html.has-page-motion main img[data-scroll-reveal]) {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 460ms ease, transform 560ms cubic-bezier(.2,.75,.25,1);
+  }
+
+  :global(html.has-page-motion main > section[data-reveal-visible="true"]),
+  :global(html.has-page-motion main img[data-reveal-visible="true"]) {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @keyframes page-title-arrive {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
   @media (max-width: 700px) {

@@ -1,3 +1,6 @@
+---
+import ArrowIcon from "./ArrowIcon.astro";
+---
 <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Zeta Nu home">ZETA NU</a>
@@ -38,14 +41,14 @@
             <div class="site-menu__inner">
               <a class="site-menu__link" href="/">Home</a>
               <details class="site-menu__group">
-                <summary class="site-menu__link"><a href="/sigma">Sigma</a><span class="site-menu__chevron" aria-hidden="true">⌄</span></summary>
+                <summary class="site-menu__link"><a href="/sigma">Sigma</a><span class="site-menu__chevron"><ArrowIcon direction="chevron-down" /></span></summary>
                 <div class="site-menu__children">
                   <a href="/national-history">National History</a>
                   <a href="/copy-of-national-history">The Founders</a>
                 </div>
               </details>
               <details class="site-menu__group">
-                <summary class="site-menu__link"><a href="/about">Zeta Nu</a><span class="site-menu__chevron" aria-hidden="true">⌄</span></summary>
+                <summary class="site-menu__link"><a href="/about">Zeta Nu</a><span class="site-menu__chevron"><ArrowIcon direction="chevron-down" /></span></summary>
                 <div class="site-menu__children">
                   <a href="/lineage">Lineage</a>
                 </div>
@@ -305,10 +308,13 @@
   .site-menu__children a:hover { color: var(--blue); }
 
   .site-menu__chevron {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
     padding-right: 0.5rem;
     color: var(--blue);
-    font-family: Arial, sans-serif;
-    font-size: 2rem;
+    font-size: 1.5rem;
     transition: transform 160ms ease;
   }
 

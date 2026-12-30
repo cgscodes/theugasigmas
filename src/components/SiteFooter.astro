@@ -1,10 +1,14 @@
+---
+import ArrowIcon from "./ArrowIcon.astro";
+import InstagramIcon from "./InstagramIcon.astro";
+---
 <footer class="site-footer">
   <a class="site-footer__wordmark" href="/" aria-label="Zeta Nu home">ZETA NU</a>
   <p class="site-footer__credit">Phi Beta Sigma Fraternity, Inc. · University of Georgia</p>
   <nav class="site-footer__links" aria-label="Footer navigation">
-    <a href="https://www.instagram.com/theugasigmas/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+    <a href="https://www.instagram.com/theugasigmas/" target="_blank" rel="noreferrer"><InstagramIcon class="site-footer__instagram-icon" /> Instagram <ArrowIcon direction="up-right" /></a>
     <a href="/lineage">Lineage archive</a>
-    <a href="mailto:theugasigmas@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+    <a href="mailto:theugasigmas@gmail.com">Contact <ArrowIcon direction="up-right" /></a>
   </nav>
 </footer>
 
@@ -15,6 +19,7 @@
   .site-footer__links{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.75rem)}
   .site-footer__links a{color:var(--ink, var(--black, #1f1e1e));font-size:.68rem;font-weight:700;text-decoration:none;text-transform:uppercase}
   .site-footer__links a:hover{text-decoration:underline;text-underline-offset:.25em}
+  .site-footer__instagram-icon{width:1.15rem;height:1.15rem;margin-right:.2rem;color:var(--blue, #19468d)}
   .site-footer a:focus-visible{outline:3px solid #e3b94f;outline-offset:4px}
   @media(max-width:850px){.site-footer{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:2rem}.site-footer__links{flex-wrap:wrap}}
 </style>

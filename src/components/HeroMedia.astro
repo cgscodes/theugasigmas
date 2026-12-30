@@ -1,4 +1,6 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
+
 interface Props {
   videoSrc?: string;
   poster?: string;
@@ -34,7 +36,7 @@ const hasVideo = Boolean(videoSrc);
   <div class="hero-media__content">
     <p class="eyebrow">Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc.</p>
     <h1>Built together.<br />In motion.</h1>
-    <a class="button button--light" href="/about">About Zeta Nu <span aria-hidden="true">→</span></a>
+    <a class="button button--light" href="/about">About Zeta Nu <ArrowIcon /></a>
   </div>
 
   {hasVideo && (

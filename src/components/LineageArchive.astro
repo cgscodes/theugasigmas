@@ -1,4 +1,6 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
+
 const archiveConfigured = Boolean(
   import.meta.env.SUPABASE_URL &&
   import.meta.env.SUPABASE_ANON_KEY &&
@@ -13,7 +15,7 @@ const archiveConfigured = Boolean(
         <label for="lineage-password">Archive password</label>
         <div class="lineage-access__input-row">
           <input id="lineage-password" name="password" type="password" autocomplete="current-password" required disabled />
-          <button type="submit" disabled>Unlock archive <span aria-hidden="true">→</span></button>
+          <button type="submit" disabled>Unlock archive <ArrowIcon /></button>
         </div>
         <p class="lineage-access__message" data-lineage-message role="status" aria-live="polite">{archiveConfigured ? "" : "Archive setup is pending. No private records are stored on this website."}</p>
       </form>
@@ -31,7 +33,7 @@ const archiveConfigured = Boolean(
             <input class="lineage-browser__search" id="lineage-search" type="search" placeholder="Name, line, or year" autocomplete="off" data-lineage-search />
           </div>
           <button class="lineage-browser__filter-toggle" type="button" data-lineage-filter-toggle aria-expanded="false" aria-controls="lineage-filters">
-            <span aria-hidden="true">☷</span> Filters <span class="lineage-browser__chevron" aria-hidden="true">⌄</span>
+            <span aria-hidden="true">☷</span> Filters <span class="lineage-browser__chevron"><ArrowIcon direction="chevron-down" /></span>
           </button>
         </div>
         <div class="lineage-browser__filters" id="lineage-filters" data-lineage-filters hidden>

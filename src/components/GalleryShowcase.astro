@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from "./ArrowIcon.astro";
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -20,7 +21,7 @@ const photos = galleryFiles.map((file, index) => {
     <div>
       <h2 id="gallery-showcase-title">The moments <em>between.</em></h2>
     </div>
-    <button class="gallery-open-button" type="button" data-gallery-open>View full gallery <span aria-hidden="true">↗</span></button>
+    <button class="gallery-open-button" type="button" data-gallery-open>View full gallery <ArrowIcon direction="up-right" /></button>
   </div>
 
   {photos.length > 0 ? <>
@@ -57,11 +58,11 @@ const photos = galleryFiles.map((file, index) => {
         <button class="gallery-viewer__close" type="button" data-gallery-viewer-close aria-label="Close photo viewer">×</button>
       </div>
       <div class="gallery-viewer__stage">
-        <button class="gallery-viewer__arrow" type="button" data-gallery-previous aria-label="Previous photo">←</button>
+        <button class="gallery-viewer__arrow" type="button" data-gallery-previous aria-label="Previous photo"><ArrowIcon direction="left" /></button>
         <figure class="gallery-viewer__figure">
           <img class="gallery-viewer__image" data-gallery-viewer-image alt="" />
         </figure>
-        <button class="gallery-viewer__arrow" type="button" data-gallery-next aria-label="Next photo">→</button>
+        <button class="gallery-viewer__arrow" type="button" data-gallery-next aria-label="Next photo"><ArrowIcon /></button>
       </div>
       <p class="gallery-viewer__hint">Use the arrows to browse</p>
     </dialog>

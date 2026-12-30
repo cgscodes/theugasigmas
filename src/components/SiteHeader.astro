@@ -21,8 +21,8 @@
               <span class="site-menu__brand-name">ZETA NU</span>
               <span class="site-menu__brand-note">Zeta Nu Chapter<br />University of Georgia</span>
             </a>
-            <div class="site-menu__tile site-menu__image" role="img" aria-label="Placeholder for an approved Zeta Nu chapter photograph">
-              <span>Approved chapter photograph<br />will appear here</span>
+            <div class="site-menu__tile site-menu__image">
+              <img src="/media/zeta-nu-menu-chapter.jpg" alt="Zeta Nu brothers stepping together during a campus stroll and step performance." />
             </div>
             <blockquote class="site-menu__tile site-menu__quote">
               <p>“Culture for Service and Service for Humanity.”</p>
@@ -231,7 +231,7 @@
     background: var(--sigma-gray);
     animation: menu-photo-in 760ms 60ms cubic-bezier(.2,.75,.25,1) both;
   }
-  .site-menu__image span { font-size: .7rem; font-weight: 600; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; }
+  .site-menu__image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
   .site-menu__quote {
     display: flex;

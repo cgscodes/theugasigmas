@@ -3,6 +3,7 @@ import Analytics from "@vercel/analytics/astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import LineageArchive from "../components/LineageArchive.astro";
+import SocialMeta from "../components/SocialMeta.astro";
 import { lineageEnv } from "@lineage-runtime";
 
 export const prerender = false;
@@ -22,6 +23,7 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
     <meta name="theme-color" content="#19468D" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="Password-protected Zeta Nu lineage archive access." />
+    <SocialMeta title="Lineage Archive | Zeta Nu" description="Password-protected Zeta Nu lineage archive access." path="/lineage/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,600&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />

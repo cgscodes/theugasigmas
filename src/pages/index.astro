@@ -4,6 +4,7 @@ import Analytics from "@vercel/analytics/astro";
 import HeroMedia from "../components/HeroMedia.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SocialMeta from "../components/SocialMeta.astro";
 
 export const prerender = true;
 
@@ -21,6 +22,7 @@ const heroPoster: string | undefined = undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <meta name="description" content="The Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc. at the University of Georgia." />
+    <SocialMeta title="Zeta Nu Chapter | Phi Beta Sigma Fraternity, Inc." description="The Zeta Nu Chapter of Phi Beta Sigma Fraternity, Inc. at the University of Georgia." path="/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,600&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />

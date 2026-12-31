@@ -3,6 +3,7 @@ import Analytics from "@vercel/analytics/astro";
 import ArrowIcon from "../components/ArrowIcon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import SocialMeta from "../components/SocialMeta.astro";
 import GalleryShowcase from "../components/GalleryShowcase.astro";
 
 export const prerender = true;
@@ -133,6 +134,7 @@ if (!page) return Astro.redirect("/national-history");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#19468D" />
     <title>{page.title} — Zeta Nu Chapter</title>
+    <SocialMeta title={`${page.title} — Zeta Nu Chapter`} description={page.intro} path={`/${route}/`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,600&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
   </head>

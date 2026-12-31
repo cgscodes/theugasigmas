@@ -3,8 +3,10 @@ import Analytics from "@vercel/analytics/astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import LineageArchive from "../components/LineageArchive.astro";
+import { lineageEnv } from "@lineage-runtime";
 
 export const prerender = false;
+const archiveConfigured = Boolean(lineageEnv.SUPABASE_URL && lineageEnv.SUPABASE_ANON_KEY && lineageEnv.SUPABASE_LINEAGE_EMAIL);
 Astro.response.headers.set("Cache-Control", "private, no-store, max-age=0");
 Astro.response.headers.set("Pragma", "no-cache");
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -32,7 +34,7 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
         <h1 id="lineage-title">Lineage<br /><em>archive.</em></h1>
         <p class="lineage-heading__intro">A password is required to view the chapter’s private archive.</p>
       </section>
-      <LineageArchive />
+      <LineageArchive archiveConfigured={archiveConfigured} />
     </main>
     <SiteFooter />
   </body>

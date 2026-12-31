@@ -1,10 +1,11 @@
 import { createServerClient, parseCookieHeader } from "@supabase/ssr";
 import type { APIContext } from "astro";
+import { lineageEnv } from "@lineage-runtime";
 
-const supabaseUrl = import.meta.env.SUPABASE_URL;
-const supabaseKey = import.meta.env.SUPABASE_ANON_KEY;
+const supabaseUrl = lineageEnv.SUPABASE_URL;
+const supabaseKey = lineageEnv.SUPABASE_ANON_KEY;
 
-export const lineageLoginEmail = import.meta.env.SUPABASE_LINEAGE_EMAIL;
+export const lineageLoginEmail = lineageEnv.SUPABASE_LINEAGE_EMAIL;
 export const lineageArchiveBucket = "lineage-archive";
 export const lineageArchiveConfigured = Boolean(supabaseUrl && supabaseKey && lineageLoginEmail);
 
@@ -21,7 +22,7 @@ export function createLineageClient({ request, cookies }: Pick<APIContext, "requ
           cookies.set(name, value, {
             ...options,
             httpOnly: true,
-            secure: import.meta.env.PROD,
+            secure: new URL(request.url).protocol === "https:",
             sameSite: "lax",
             path: "/",
             maxAge: 60 * 60 * 8,

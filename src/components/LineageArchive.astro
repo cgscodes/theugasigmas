@@ -1,11 +1,11 @@
 ---
 import ArrowIcon from "./ArrowIcon.astro";
 
-const archiveConfigured = Boolean(
-  import.meta.env.SUPABASE_URL &&
-  import.meta.env.SUPABASE_ANON_KEY &&
-  import.meta.env.SUPABASE_LINEAGE_EMAIL,
-);
+interface Props {
+  archiveConfigured: boolean;
+}
+
+const { archiveConfigured } = Astro.props;
 ---
 
 <section class="lineage-access section-wrap" data-lineage-archive data-lineage-configured={String(archiveConfigured)} aria-label="Lineage archive access">
